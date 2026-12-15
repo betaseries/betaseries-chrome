@@ -166,7 +166,7 @@ View_ShowEpisodes = (function() {
           return Badge.search_episodes();
         }
       }, function() {
-        return registerAction("/members/watched/" + show, params);
+        return Fx.registerAction("/members/watched/" + show, params);
       });
     });
     $('.ShowEpisodes').on('mouseenter', '.watched', function() {
@@ -186,20 +186,20 @@ View_ShowEpisodes = (function() {
         return e.find('.watched').attr('src', '../img/empty.png');
       }
     });
-    $('.ShowEpisodes').on('click', '.display_episode', function() {
+    $('.ShowEpisodes').on('click', '.display_episode', function(e) {
       var episode, global, season, url;
 
-      event.preventDefault();
+      e.preventDefault();
       url = $(this).attr('url');
       season = $(this).attr('season');
       episode = $(this).attr('episode');
       global = $(this).attr('global');
       return app.view.load('Episode', url, season, episode, global);
     });
-    $('.ShowEpisodes').on('click', '.display_comments', function() {
+    $('.ShowEpisodes').on('click', '.display_comments', function(e) {
       var episode, global, season, url;
 
-      event.preventDefault();
+      e.preventDefault();
       url = $(this).attr('url');
       season = $(this).attr('season');
       episode = $(this).attr('episode');
@@ -239,7 +239,7 @@ View_ShowEpisodes = (function() {
           return Badge.set('downloaded_episodes', downloaded_episodes);
         }
       }, function() {
-        return registerAction("/members/downloaded/" + show, params);
+        return Fx.registerAction("/members/downloaded/" + show, params);
       });
     });
     return $('.ShowEpisodes').on('click', '.subs', function() {

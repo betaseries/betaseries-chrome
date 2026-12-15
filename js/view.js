@@ -30,11 +30,6 @@ View.prototype.load = function() {
 	// determine if same view
 	var sameView = this.infos && this.infos.id == o.id;
 
-	// remove listeners
-	if (this.infos && this.infos.name) {
-		$('.' + this.infos.name).off();
-	}
-
 	// memorize infos
 	this.infos = o;
 
@@ -65,11 +60,19 @@ View.prototype.update = function() {
 	var params = o.params || '';
 
 	if (o.url) {
-		ajax.post(o.url, params, function(data) {
+		var callback = function(data) {
 			// remove all cache ?
-			Cache.remove(data.root.code);
+			if (data.root) {
+				Cache.remove(data.root.code);
+			}
 
-			var cache = data.root[o.root];
+			// extract datas (legacy payload under root, or custom extractor)
+			var cache = o.extract ? o.extract(data) : (data.root ? data.root[o.root] : null);
+			if (!cache) {
+				// nothing to store : keep the view marked as to update
+				return _this.display();
+			}
+
 			var time = (new Date().getDate()) + '.' + (new Date().getFullYear());
 			var views = DB.get('views', {});
 
@@ -85,7 +88,18 @@ View.prototype.update = function() {
 
 			// display view
 			_this.display();
-		});
+		};
+
+		var failed = function() {
+			// keep the current (or empty) content instead of throwing
+			_this.display();
+		};
+
+		if (o.method === 'GET') {
+			ajax.get(o.url, params, callback, failed);
+		} else {
+			ajax.post(o.url, params, callback, failed);
+		}
 	}
 };
 
@@ -107,9 +121,25 @@ View.prototype.display = function() {
 	$('#title').text(__('title_' + o.name));
 	$('#page').removeClass().addClass(o.name);
 
-	// listeners
+	// local search is only available for MyEpisodes and MemberShows
+	var hasLocalSearch = (o.name === 'MyEpisodes' || o.name === 'MemberShows');
+	if (hasLocalSearch) {
+		$('#local-search-toggle').show();
+		$('#local-search-bar').toggle(Fx.localSearchOpen);
+	} else {
+		$('#local-search-toggle').hide();
+		$('#local-search-bar').hide();
+	}
+
+	// listeners (always reset first so repeated display() calls can't stack handlers)
+	$('.' + o.name).off();
 	if (o.listen) {
 		o.listen();
+	}
+
+	// keep the current local filter applied on the freshly rendered list
+	if (hasLocalSearch && Fx.localSearchOpen) {
+		Fx.filterShows($('#local-search-input').val());
 	}
 
 	// adapt the height

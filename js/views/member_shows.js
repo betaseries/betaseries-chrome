@@ -11,7 +11,8 @@ var View_MemberShows = function() {};
  * @param  {string} login Login of a user
  */
 View_MemberShows.prototype.init = function(login) {
-	if (login === null) {
+	// load() appelle init() sans argument : login est `undefined`, pas `null`.
+	if (typeof login === 'undefined') {
 		login = DB.get('session') ? DB.get('session').login : '';
 	}
 	this.id = 'MemberShows.' + login;
@@ -57,15 +58,16 @@ View_MemberShows.prototype.content = function() {
 	}
 
 	var output = '';
-	for (var i in data) {
-		var show = data[i];
+	var keys = Fx.sortShowKeys(Object.keys(data), data);
+	for (var k = 0; k < keys.length; k++) {
+		var show = data[keys[k]];
 		output += '<div class="episode" id="' + show.url + '">';
 		if (show.archive === '1') {
 			output += '<img src="../img/folder_off.png" class="icon-3" /> ';
 		} else {
 			output += '<img src="../img/folder.png" class="icon-3" /> ';
 		}
-		output += '<a href="" url="' + show.url + '" class="epLink display_show">' + show.title + '</a>';
+		output += '<a href="" url="' + show.url + '" class="epLink display_show">' + Fx.escapeHtml(show.title) + '</a>';
 		output += '</div>';
 	}
 	return output;
@@ -76,8 +78,8 @@ View_MemberShows.prototype.content = function() {
  * @method listen
  */
 View_MemberShows.prototype.listen = function() {
-	$('.MemberShows').on('click', '.display_show', function() {
-		event.preventDefault();
+	$('.MemberShows').on('click', '.display_show', function(e) {
+		e.preventDefault();
 		var url = $(this).attr('url');
 		app.view.load('Show', url);
 	});

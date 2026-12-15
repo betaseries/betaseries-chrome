@@ -83,6 +83,30 @@ App.prototype.listen = function() {
 		return false;
 	}).attr('title', __("menu_Search"));
 
+	$('#local-search-toggle').click(function() {
+		Fx.localSearchOpen = !Fx.localSearchOpen;
+		$('#local-search-bar').toggle(Fx.localSearchOpen);
+		if (Fx.localSearchOpen) {
+			$('#local-search-input').focus();
+		} else {
+			$('#local-search-input').val('');
+			Fx.filterShows('');
+		}
+		Fx.updateHeight();
+		return false;
+	}).attr('title', __('menu_Search'));
+
+	$('#local-search-input').attr('placeholder', __('menu_Search')).on('input', function() {
+		Fx.filterShows($(this).val());
+	});
+
+	$('#local-search-clear').click(function() {
+		$('#local-search-input').val('').focus();
+		Fx.filterShows('');
+		Fx.updateHeight();
+		return false;
+	});
+
 	$('#my-episodes').click(function() {
 		_this.view.load('MyEpisodes');
 		return false;
@@ -96,8 +120,8 @@ App.prototype.listen = function() {
 		}
 	}).attr('title', __('menu'));
 
-	$('#message').on('click', '.close', function() {
-		event.preventDefault();
+	$('#message').on('click', '.close', function(e) {
+		e.preventDefault();
 		$('#message').fadeOut();
 	});
 };

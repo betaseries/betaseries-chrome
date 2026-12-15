@@ -95,8 +95,8 @@ View_MemberPlanning.prototype.content = function() {
 		output += '</div>';
 		output += '<div class="td wrapper-title" style="width: 186px;">';
 		output += '<span class="num">' + Fx.displayNumber(data[e].number) + '</span> ';
-		output += '<a href="" url="' + data[e].url + '" season="' + data[e].season + '" episode="' + data[e].episode + '" global="' + data[e].global + '" title="' + data[e].show + '" class="epLink display_episode">';
-		output += data[e].show + '</a>';
+		output += '<a href="" url="' + data[e].url + '" season="' + data[e].season + '" episode="' + data[e].episode + '" global="' + data[e].global + '" title="' + Fx.escapeHtml(data[e].show) + '" class="epLink display_episode">';
+		output += Fx.escapeHtml(data[e].show) + '</a>';
 		output += '</div>';
 		output += '<div class="td wrapper-date-2">';
 		output += '<span class="date">' + date('D d F', data[e].date) + '</span>';

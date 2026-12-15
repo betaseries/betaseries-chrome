@@ -56,7 +56,7 @@ var Badge = {
 
 	set: function(type, value) {
 		var b;
-		b = DB.get('badge');
+		b = DB.get('badge', null) || {};
 		b[type] = value;
 		DB.set('badge', b);
 		this.display();
@@ -64,9 +64,9 @@ var Badge = {
 
 	display: function() {
 		var b, badgeNotificationType, nbr, options;
-		options = DB.get('options');
+		options = DB.get('options', null) || {};
 		badgeNotificationType = options.badge_notification_type;
-		b = DB.get('badge');
+		b = DB.get('badge', null) || {};
 		if (!Fx.logged()) {
 			this.render('not_logged', '?');
 			return;
@@ -114,10 +114,10 @@ var Badge = {
 			case 'empty':
 				bgColor = [200, 200, 200, 255];
 		}
-		chrome.browserAction.setBadgeBackgroundColor({
+		chrome.action.setBadgeBackgroundColor({
 			color: bgColor
 		});
-		chrome.browserAction.setBadgeText({
+		chrome.action.setBadgeText({
 			text: value.toString()
 		});
 	}

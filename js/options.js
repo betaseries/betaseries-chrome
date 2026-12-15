@@ -1,11 +1,23 @@
 $(function() {
+	DB.ready().then(initOptions).catch(function(error) {
+		console.error('DB init failed:', error);
+	});
+});
+
+function initOptions() {
 	var menu, menu_order, options, selected, __, _i, _len,
 		_this = this;
 	
 	__ = function(msgname) {
 		return chrome.i18n.getMessage(msgname);
 	};
-	
+
+	// La page d'options peut être ouverte avant le popup : initialiser le
+	// stockage si personne ne l'a encore fait.
+	if (!DB.get('options')) {
+		DB.init();
+	}
+
 	options = DB.get('options');
 	$('.max_height span').text(__("max_height"));
 	$('.max_height input').attr('value', options.max_height + '');
@@ -47,14 +59,15 @@ $(function() {
 		// special case : psn option
 		if (value.indexOf('psn') === 0) {
 			value = parseInt(value.substring(3), 10);
-			if (value > 0) {
-				Fx.search_notifications();
-			}
 		}
 
 		options[attr] = value;
 		DB.set('options', options);
 
+		// après la sauvegarde : Fx.search_notifications lit les options
+		if (attr === 'period_search_notifications') {
+			Fx.search_notifications();
+		}
 	});
 
 	$('.checkbox').each(function() {
@@ -72,6 +85,9 @@ $(function() {
 			value = checked ? '1' : '0';
 			params = "&value=" + value;
 			return ajax.post("/members/option/" + attr.substring(3), params, function(data) {
+				if (!data || !data.root || !data.root.option) {
+					return;
+				}
 				checked = data.root.option.value === '1';
 				options[attr] = checked;
 				DB.set('options', options);
@@ -115,6 +131,9 @@ $(function() {
 	if (!options.bs_downloaded && !options.bs_decalage) {
 		ajax.post("/members/option/downloaded", '', function(data) {
 			var checked;
+			if (!data || !data.root || !data.root.option) {
+				return;
+			}
 			checked = data.root.option.value === '1';
 			$('#downloaded').attr('checked', checked);
 			options.bs_downloaded = checked;
@@ -123,6 +142,9 @@ $(function() {
 
 		ajax.post("/members/option/decalage", '', function(data) {
 			var checked;
+			if (!data || !data.root || !data.root.option) {
+				return;
+			}
 			checked = data.root.option.value === '1';
 			$('#decalage').attr('checked', checked);
 			options.bs_decalage = checked;
@@ -157,7 +179,7 @@ $(function() {
 	$('.mainview > *:not(.selected)').css('display', 'none');
 	$('#numversion').text(Fx.getVersion());
 	$('#useragent').text(Fx.getNewUserAgent());
-});
+}
 
 function saveMenu() {
 	var i, menu_order, options, visible, _i, _len;

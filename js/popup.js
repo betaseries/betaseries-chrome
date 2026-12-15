@@ -1,6 +1,10 @@
 var app = null;
 
 $(document).ready(function() {
-	app = new App();
-	app.init();
+	DB.ready().then(function() {
+		app = new App();
+		app.init();
+	}).catch(function(error) {
+		console.error('DB init failed:', error);
+	});
 });

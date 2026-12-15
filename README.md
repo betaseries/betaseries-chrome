@@ -1,4 +1,4 @@
-# BetaSeries pour Chrome (ChromeSeries)
+# BetaSeries pour Chrome (ChromeSeries) - Updated
 
 > Extension BetaSeries pour Google Chrome.
 
@@ -28,9 +28,15 @@
 
 ## Dernière version
 
-### Version 1.2.4
+### Version 1.2.5
 
-* Correction de la vue Planning
+* Migration de l'extension à Manifest V3
+* Favoris : mettre en favori / retirer des favoris depuis la vue Mes épisodes
+* Recherche locale (filtre instantané) dans les vues Mes épisodes et Mes séries
+* Tri alphabétique des séries dans la vue Mes séries
+* Marqueur coloré sur les titres de séries (cycle rouge → vert → bleu)
+* Correction : « Mes séries » indiquées à tort comme déjà vues
+* Correction du bouton d'affichage des épisodes (toggle)
 
 ## Liens
 

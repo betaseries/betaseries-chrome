@@ -50,12 +50,12 @@ View_Menu.prototype.content = function() {
  * @method listen
  */
 View_Menu.prototype.listen = function() {
-	$('.Menu').on('click', '.menulink', function() {
-		event.preventDefault();
+	$('.Menu').on('click', '.menulink', function(e) {
+		e.preventDefault();
 		var id = $(this).attr('id').substring(5);
 
 		if (id === 'Options') {
-			Fx.openTab(chrome.extension.getURL('../html/options.html'), true);
+			Fx.openTab(chrome.runtime.getURL('html/options.html'), true);
 		} else if (id === 'Logout') {
 			Fx.logout();
 		} else {

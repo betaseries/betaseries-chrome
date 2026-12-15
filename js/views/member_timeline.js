@@ -50,7 +50,7 @@ View_MemberTimeline.prototype.content = function() {
 		}
 		output += '<div class="event ' + date('D', data[n].date).toLowerCase() + '">';
 		output += '<b>' + date('H:i', data[n].date) + '</b> ';
-		output += '<span class="login">' + data[n].login + '</span> ' + data[n].html;
+		output += '<span class="login">' + Fx.escapeHtml(data[n].login) + '</span> ' + data[n].html;
 		output += '</div>';
 	}
 

@@ -39,8 +39,8 @@ View_Registration.prototype.content = function() {
  * @method listen
  */
 View_Registration.prototype.listen = function() {
-	$('.Registration').on('click', '.display_connection', function() {
-		event.preventDefault();
+	$('.Registration').on('click', '.display_connection', function(e) {
+		e.preventDefault();
 		app.view.load('Connection');
 	});
 
@@ -56,19 +56,19 @@ View_Registration.prototype.listen = function() {
 		var pass = true;
 		if (password !== repassword) {
 			pass = false;
-			message('<img src="../img/inaccurate.png" /> ' + __("password_not_matching"));
+			Fx.message('<img src="../img/inaccurate.png" /> ' + __("password_not_matching"));
 		}
 		if (login.length > 24) {
 			pass = false;
-			message('<img src="../img/inaccurate.png" /> ' + __("long_login"));
+			Fx.message('<img src="../img/inaccurate.png" /> ' + __("long_login"));
 		}
 		if (pass) {
 			ajax.post("/members/signup", params, function(data) {
 				var err;
 
-				if (data.root.errors.error) {
+				if (data.root.errors && data.root.errors.error) {
 					err = data.root.errors.error;
-					message('<img src="../img/inaccurate.png" /> ' + __('err' + err.code));
+					Fx.message('<img src="../img/inaccurate.png" /> ' + __('err' + err.code));
 					$('#password').attr('value', '');
 					$('#repassword').attr('value', '');
 					inputs.removeAttr('disabled');

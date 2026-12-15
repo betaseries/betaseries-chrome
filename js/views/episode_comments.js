@@ -70,7 +70,7 @@ View_EpisodeComments.prototype.content = function() {
 		}
 		output += '<div class="event ' + date('D', data[n].date).toLowerCase() + '">';
 		output += '<b>' + date('H:i', data[n].date) + '</b> ';
-		output += '<span class="login">' + data[n].login + '</span> ';
+		output += '<span class="login">' + Fx.escapeHtml(data[n].login) + '</span> ';
 		output += '<small>#' + data[n].inner_id + '</small> ';
 		if (data[n].in_reply_to !== '0') {
 			output += '<small>en réponse à #' + data[n].in_reply_to + '</small> ';
@@ -143,7 +143,7 @@ View_EpisodeComments.prototype.listen = function() {
 				output += showtitle;
 				output += '<div class="event ' + day + '">';
 				output += '<b>' + hour + '</b> ';
-				output += '<span class="login">' + login + '</span> ';
+				output += '<span class="login">' + Fx.escapeHtml(login) + '</span> ';
 				output += '<small>#' + num + '</small> ';
 
 				if (in_reply_to !== '0') {

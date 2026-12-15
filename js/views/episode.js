@@ -84,7 +84,7 @@ View_Episode.prototype.content = function() {
 	var e = this.episodes[this.global];
 	var title = DB.get('options').display_global ? '#' + e.global + ' ' + e.title : e.title;
 	var output = '<div class="title">';
-	output += '<div class="fleft200"><a href="" url="' + this.show + '" class="showtitle display_show">' + e.show + '</a></div>';
+	output += '<div class="fleft200"><a href="" url="' + this.show + '" class="showtitle display_show">' + Fx.escapeHtml(e.show) + '</a></div>';
 	output += '<div class="fright200 aright">';
 	if (e.note) {
 		var note = Math.floor(e.note.mean);
@@ -97,7 +97,7 @@ View_Episode.prototype.content = function() {
 	output += '</div>';
 	output += '<div>';
 	output += ' <div class="fleft200">';
-	output += '  <span class="num">' + Fx.displayNumber(e.number) + '</span> ' + e.title;
+	output += '  <span class="num">' + Fx.displayNumber(e.number) + '</span> ' + Fx.escapeHtml(e.title);
 	output += ' </div>';
 	if (e.note && e.note.mean) {
 		output += ' <div class="fright200 aright">' + e.note.mean + '/5 (' + e.note.members + ')' + '</div>';
@@ -181,7 +181,7 @@ View_Episode.prototype.listen = function() {
 			}
 			$(_this).html('<span class="imgSyncOff"></span>' + __(dl));
 		}, function() {
-			registerAction("/members/downloaded/" + show, params);
+			Fx.registerAction("/members/downloaded/" + show, params);
 		});
 		return false;
 	});

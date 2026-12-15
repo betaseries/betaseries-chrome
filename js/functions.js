@@ -23,6 +23,7 @@ menu = {
 };
 
 Fx = {
+    localSearchOpen: false,
     openTab: function(url, active) {
         if (active == null) {
             active = false;
@@ -54,7 +55,7 @@ Fx = {
             showName = $(show).attr('id');
             s = DB.get('member.' + login + '.shows')[showName];
             es = DB.get('show.' + showName + '.episodes');
-            episode = Content.episode(es[global], s);
+            episode = Content.episode(es[global], s.title, s.hidden);
             $(show).append(episode);
         }
         Fx.updateHeight();
@@ -87,6 +88,17 @@ Fx = {
             return 0;
         });
     },
+    sortShowKeys: function(keys, shows) {
+        var title;
+        title = function(key) {
+            var s;
+            s = shows && shows[key];
+            return s && s.title ? s.title : key;
+        };
+        return keys.sort(function(a, b) {
+            return title(a).localeCompare(title(b));
+        });
+    },
     checkNotifications: function() {
         var i, login, nbr, notifs, time, _i, _len;
         login = DB.get('session').login;
@@ -117,15 +129,31 @@ Fx = {
         }
         return DB.set('options', options);
     },
-    subFirst: function(str, nbr) {
-        if (typeof str != 'undefined') {
-            var length = str.length;
-            var str = str.substring(0, nbr);
-            if (str.length < length) {
-                str += '..';
-            }
+    // Rotation des marqueurs de séries : '' (normal) -> red -> green -> blue -> ''
+    // Les marqueurs sont persistés par url de série (DB.get('show_markers')).
+    nextShowMarker: function(url) {
+        var markers, next;
+        markers = DB.get('show_markers', {});
+        next = '';
+        if (!markers[url]) {
+            next = 'red';
+        } else if (markers[url] === 'red') {
+            next = 'green';
+        } else if (markers[url] === 'green') {
+            next = 'blue';
         }
-        return str;
+        markers[url] = next;
+        DB.set('show_markers', markers);
+        return next;
+    },
+    subFirst: function(str, nbr) {
+        var strLength, strSub;
+        strLength = str.length;
+        strSub = str.substring(0, nbr);
+        if (strSub.length < strLength) {
+            strSub += '..';
+        }
+        return strSub;
     },
     subLast: function(str, nbr) {
         var strLength, strSub;
@@ -135,6 +163,54 @@ Fx = {
             strSub = '..' + strSub;
         }
         return strSub;
+    },
+    normalize: function(str) {
+        var res;
+        res = (str === null || str === undefined ? '' : String(str)).toLowerCase();
+        if (res.normalize) {
+            res = res.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+        }
+        return res;
+    },
+    escapeHtml: function(str) {
+        // Les entités déjà présentes (ex. "&amp;" renvoyé par l'API) ne sont pas ré-échappées.
+        return (str === null || str === undefined ? '' : String(str))
+            .replace(/&(?!(#\d+|#x[0-9a-fA-F]+|[a-zA-Z]+);)/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;')
+            .replace(/'/g, '&#39;');
+    },
+    filterShows: function(query) {
+        var id, isMemberShows, login, match, q, rows, s, shows, title, total, visible;
+        q = Fx.normalize(query);
+        login = DB.get('session') ? DB.get('session').login : '';
+        shows = DB.get('member.' + login + '.shows', {});
+        total = 0;
+        visible = 0;
+        isMemberShows = $('#page.MemberShows').length > 0;
+        rows = isMemberShows ? $('#page.MemberShows .episode') : $('#page.MyEpisodes .show');
+        rows.each(function() {
+            var row = $(this);
+            id = row.attr('id');
+            if (isMemberShows) {
+                title = row.find('a').text();
+            } else {
+                s = shows[id];
+                title = s && s.title ? s.title : id;
+            }
+            match = !q || Fx.normalize(title).indexOf(q) !== -1;
+            row.css('display', match ? '' : 'none');
+            total++;
+            if (match) {
+                visible++;
+            }
+        });
+        $('#page .filter-empty').remove();
+        if (q && total > 0 && visible === 0) {
+            $('#page').append('<div class="filter-empty">' + __('no_shows_found') + '</div>');
+        }
+        Fx.updateHeight();
     },
     updateHeight: function(top) {
         if (top == null) {
@@ -159,7 +235,7 @@ Fx = {
         }
     },
     getVersion: function() {
-        return chrome.app.getDetails().version;
+        return chrome.runtime.getManifest().version;
     },
     getBrowserVersion: function() {
         return window.navigator.appVersion.match(/Chrome\/(\d+)\./)[1];
@@ -275,15 +351,30 @@ Fx = {
             delayInMinutes: 5,
             periodInMinutes: 60
         });
+        return true;
     },
     search_notifications: function() {
-        var period_search_notifications, _ref;
-        period_search_notifications = parseInt(((_ref = DB.get('options')) != null ? _ref.period_search_notifications : void 0) != null);
-        if (period_search_notifications && period_search_notifications > 0) {
+        var options, period;
+        options = DB.get('options', null);
+        period = options ? parseInt(options.period_search_notifications, 10) : 0;
+        if (!isNaN(period) && period > 0) {
             chrome.alarms.create('search_notifications', {
                 delayInMinutes: 5,
-                periodInMinutes: period_search_notifications
+                periodInMinutes: period
             });
+            return true;
         }
+        chrome.alarms.clear('search_notifications');
+        return false;
+    },
+    ensureAlarm: function(name, factory) {
+        chrome.alarms.get(name, function(existing) {
+            if (chrome.runtime && chrome.runtime.lastError) {
+                return;
+            }
+            if (!existing) {
+                factory();
+            }
+        });
     }
 };

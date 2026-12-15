@@ -12,11 +12,47 @@ View_Show = function() {};
  */
 View_Show.prototype.init = function(url) {
 	this.id = 'Show.' + url;
-	this.url = '/shows/display/' + url;
+	this.method = 'GET';
+	this.url = '/shows/display';
+	this.params = 'url=' + encodeURIComponent(url);
 	this.show = url;
 	this.name = 'Show';
 	this.root = 'show';
 	this.login = DB.get('session') ? DB.get('session').login : '';
+
+	// self healing : the legacy endpoint used to store another show under this key
+	var stored = DB.get('show.' + url, null);
+	if (stored && stored.url && stored.url !== url) {
+		var views = DB.get('views', {});
+		views[this.id] = views[this.id] || { time: '', force: false };
+		views[this.id].force = true;
+		DB.set('views', views);
+	}
+};
+
+/**
+ * Extract the show from the API payload
+ * @method extract
+ * @param  {object} data Raw datas
+ * @return {object|null} Normalized show
+ */
+View_Show.prototype.extract = function(data) {
+	var s = data && data.show ? data.show : null;
+	if (!s) {
+		return null;
+	}
+	return {
+		title: s.title,
+		description: s.description,
+		banner: s.images ? s.images.banner : null,
+		genres: s.genres,
+		status: s.status,
+		note: s.notes ? { mean: s.notes.mean, members: s.notes.total } : null,
+		url: s.slug || this.show,
+		link: s.resource_url,
+		is_in_account: s.in_account === true,
+		archive: !!(s.user && s.user.archived)
+	};
 };
 
 /**
@@ -25,8 +61,9 @@ View_Show.prototype.init = function(url) {
  * @param  {object} data New datas
  */
 View_Show.prototype.update = function(data) {
-	data.is_in_account = (data.is_in_account === '1');
-	data.archive = data.archive === '1';
+	var mine = DB.get('member.' + this.login + '.shows', {})[this.show];
+	data.is_in_account = data.is_in_account === true || data.is_in_account === '1' || !!mine;
+	data.archive = data.archive === true || data.archive === '1' || !!(mine && (mine.archive === true || mine.archive === '1'));
 	DB.set('show.' + this.show, data);
 };
 
@@ -37,11 +74,12 @@ View_Show.prototype.update = function(data) {
  */
 View_Show.prototype.content = function() {
 	var data = DB.get('show.' + this.show, null);
-	if (!data) {
+	// never display a cached show that does not match the requested one
+	if (!data || (data.url && data.url !== this.show)) {
 		return Fx.needUpdate();
 	}
 	var output = '<div class="title">';
-	output += '<div class="fleft200">' + data.title + '</div>';
+	output += '<div class="fleft200">' + Fx.escapeHtml(data.title) + '</div>';
 	output += '<div class="fright200 aright">';
 	if (data.note) {
 		var note = Math.floor(data.note.mean);
@@ -59,9 +97,9 @@ View_Show.prototype.content = function() {
 		var v = data.genres[k];
 		genres.push(v);
 	}
-	output += genres.join(', ') + ' | ';
+	output += Fx.escapeHtml(genres.join(', ')) + ' | ';
 	if (data.status) {
-		output += __(data.status.toLowerCase());
+		output += __(data.status.toLowerCase()) || data.status;
 	}
 	output += '</div>';
 	output += '<div class="fright200 aright">';
@@ -79,6 +117,7 @@ View_Show.prototype.content = function() {
 	}
 	output += '<div class="title2">' + __('actions') + '</div>';
 	output += '<a href="" class="link display_episodes" url="' + data.url + '"><span class="imgSyncNo"></span>Voir les épisodes</a>';
+	output += '<a href="" class="link show_view" url="' + data.url + '" link="' + (data.link || ajax.site_url + '/serie/' + data.url) + '"><span class="imgExternal"></span>' + __('show_view') + '</a>';
 	if (data.is_in_account && data.archive) {
 		output += '<a href="#' + data.url + '" id="showsUnarchive" class="link">' + '<span class="imgSyncOff"></span>' + __('show_unarchive') + '</a>';
 	} else if (data.is_in_account && !data.archive) {
@@ -97,10 +136,17 @@ View_Show.prototype.content = function() {
  * @method listen
  */
 View_Show.prototype.listen = function() {
-	$('.Show').on('click', '.display_episodes', function() {
-		event.preventDefault();
+	$('.Show').on('click', '.display_episodes', function(e) {
+		e.preventDefault();
 		var url = $(this).attr('url');
 		app.view.load('ShowEpisodes', url);
+	});
+
+	$('.Show').on('click', '.show_view', function(e) {
+		e.preventDefault();
+		var link = $(this).attr('link') || (ajax.site_url + '/serie/' + $(this).attr('url'));
+		Fx.openTab(link, true);
+		return false;
 	});
 
 	$('.Show').on('click', '#showsArchive', function() {
@@ -116,7 +162,7 @@ View_Show.prototype.listen = function() {
 			$(_this).html('<span class="imgSyncOff"></span>' + __('show_unarchive'));
 			$(_this).attr('id', 'showsUnarchive');
 		}, function() {
-			registerAction("/shows/archive/" + show, "");
+			Fx.registerAction("/shows/archive/" + show, "");
 		});
 
 		return false;
@@ -135,7 +181,7 @@ View_Show.prototype.listen = function() {
 			$(_this).html('<span class="imgSyncOff"></span>' + __('show_archive'));
 			$(_this).attr('id', 'showsArchive');
 		}, function() {
-			registerAction("/shows/unarchive/" + show, "");
+			Fx.registerAction("/shows/unarchive/" + show, "");
 		});
 
 		return false;
@@ -154,7 +200,7 @@ View_Show.prototype.listen = function() {
 			$(_this).html('<span class="imgSyncOff"></span>' + __('show_remove'));
 			$(_this).attr('id', 'showsRemove');
 		}, function() {
-			registerAction("/shows/add/" + show, '');
+			Fx.registerAction("/shows/add/" + show, '');
 		});
 
 		return false;
@@ -176,7 +222,7 @@ View_Show.prototype.listen = function() {
 			$(_this).html('<span class="imgSyncOff"></span>' + __('show_add'));
 			$(_this).attr('id', 'showsAdd');
 		}, function() {
-			registerAction("/shows/remove/" + show, '');
+			Fx.registerAction("/shows/remove/" + show, '');
 		});
 
 		return false;

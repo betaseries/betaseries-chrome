@@ -11,8 +11,9 @@ Content = {
     output += '<div class="showtitle">';
     output += '<div class="left">';
     output += '<img src="' + visibleIcon + '" class="toggleShow" title="' + titleIcon + '" />';
-    output += '<a href="" url="' + s.url + '" class="showtitle display_show">' + Fx.subFirst(s.title, 25) + '</a>';
-    output += ' <a href="" class="display_episodes" url="' + s.url + '"><span class="remain remain-right">' + nbrEpisodesTotal + ' </span></a>';
+    output += '<a href="" url="' + s.url + '" class="showtitle display_show">' + Fx.escapeHtml(Fx.subFirst(s.title, 25)) + '</a>';
+    output += '<img src="../img/' + (s.favorite ? 'star.gif' : 'star_off.gif') + '" class="toggleFav" title="' + (s.favorite ? __('remove_favorite') : __('add_favorite')) + '" />';
+    output += ' <a href="" class="display_episodes marker-' + (DB.get('show_markers', {})[s.url] || '') + '" url="' + s.url + '"><span class="remain remain-right">' + nbrEpisodesTotal + ' </span></a>';
     output += '</div>';
     output += '<div class="right"></div>';
     output += '<div class="clear"></div>';
@@ -46,7 +47,7 @@ Content = {
     hidden = hidden ? ' hidden' : '';
     plot = start && parseInt(e.global) < start ? 'tick' : 'empty';
     tag = DB.get('options').display_global ? '#' + e.global : Fx.displayNumber(e.number);
-    stitle = tag + ' ' + e.title + ' (' + date('D d F', e.date) + ')';
+    stitle = Fx.escapeHtml(tag + ' ' + e.title + ' (' + date('D d F', e.date) + ')');
     texte2 = __('mark_as_seen');
     subs = e.subs;
     nbSubs = 0;
@@ -97,8 +98,8 @@ Content = {
     }
     if (DB.get('options').display_copy_episode) {
       output += '<div class="td wrapper-copy-clipboard">';
-      output += '<a href="" title="' + showTitle + ' ' + e.number + '" class="invisible copy_episode">';
-      output += '<textarea style="display:none;">' + showTitle + ' ' + e.number + '</textarea>';
+      output += '<a href="" title="' + Fx.escapeHtml(showTitle + ' ' + e.number) + '" class="invisible copy_episode">';
+      output += '<textarea style="display:none;">' + Fx.escapeHtml(showTitle + ' ' + e.number) + '</textarea>';
       output += '<img src="../img/link.png" class="copy action" />';
       output += '</a>';
       output += '</div>';
@@ -106,7 +107,7 @@ Content = {
     output += '<div class="td wrapper-title" style="width: ' + titleWidth + 'px">';
     output += '<span class="num">' + tag + '</span> ';
     output += '<a href="" url="' + e.url + '" season="' + e.season + '" episode="' + e.episode + '" global="' + e.global + '" title="' + stitle + '" class="epLink display_episode">';
-    output += e.title + '</a>';
+    output += Fx.escapeHtml(e.title) + '</a>';
     output += '</div>';
     output += '<div class="td wrapper-new">';
     if (newShow) {

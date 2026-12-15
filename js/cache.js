@@ -34,7 +34,7 @@ Cache = {
       storage = DB.getAll();
       for (i in storage) {
         j = storage[i];
-        if (i.indexOf('badge') !== 0 && i.indexOf('historic') !== 0 && i.indexOf('member' + DB.get('session').login + '.notifs') !== 0 && i.indexOf('options') !== 0 && i.indexOf('session') !== 0 && i.indexOf('version') !== 0 && i.indexOf('new_episodes_checked') !== 0) {
+        if (i.indexOf('badge') !== 0 && i.indexOf('historic') !== 0 && i.indexOf('member' + DB.get('session').login + '.notifs') !== 0 && i.indexOf('options') !== 0 && i !== 'show_markers' && i.indexOf('session') !== 0 && i.indexOf('version') !== 0 && i.indexOf('new_episodes_checked') !== 0) {
           todelete.push(i);
         }
       }
@@ -42,7 +42,7 @@ Cache = {
         i = todelete[_i];
         DB.remove(i);
       }
-      return message('<img src="../img/inaccurate.png" /> Le cache de l\'extension a été vidé.');
+      return Fx.message('<img src="../img/inaccurate.png" /> Le cache de l\'extension a été vidé.');
     }
   }
 };

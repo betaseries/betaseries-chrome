@@ -37,8 +37,8 @@ View_Connection.prototype.content = function() {
  * @method listen
  */
 View_Connection.prototype.listen = function() {
-	$('.Connection').on('click', '.display_registration', function() {
-		event.preventDefault();
+	$('.Connection').on('click', '.display_registration', function(e) {
+		e.preventDefault();
 		app.view.load('Registration');
 	});
 
@@ -66,7 +66,7 @@ View_Connection.prototype.listen = function() {
 				app.view.load('MyEpisodes');
 			} else {
 				$('#password').attr('value', '');
-				message('<img src="../img/inaccurate.png" /> ' + __('wrong_login_or_password'));
+				Fx.message('<img src="../img/inaccurate.png" /> ' + __('wrong_login_or_password'));
 				inputs.removeAttr('disabled');
 			}
 		}, function() {

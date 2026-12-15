@@ -1,508 +1,523 @@
 {
-	"about": {
-		"message": "about"
-	},
-	"actions": {
-		"message": "Actions"
-	},
-	"add_a_show": {
-		"message": "Add a TV show"
-	},
-	"add_to_friends": {
-		"message": "Add $user$ to my friends", 
-		"placeholders":{
-			"user":{
-				"content":"$1"
-			}
-		}
-	},
-	"enable_ratings": {
-		"message": "Enable episodes' ratings : "
-	},
-	"all": {
-		"message": "ALL"
-	},
-	"april": {
-		"message": "Apr"
-	},
-	"august": {
-		"message": "Aug"
-	},
-	"author": {
-		"message": "Author"
-	},
-	"back": {
-		"message": "Back to previous view"
-	},
-	"badge": {
-		"message": "Badge"
-	},
-	"badge_notification_type": {
-		"message": "Notification type : "
-	},
-	"close": {
-		"message": "Close this pop-up"
-	},
-	"continuing": {
-		"message": "Continuing"
-	},
-	"contributors": {
-		"message": "Contributors"
-	},
-	"copied_to_clipboard": {
-		"message": "Copied to the clipboard !"
-	},
-	"december": {
-		"message": "Dec"
-	},
-	"display_global": {
-		"message": "Show the global number of episodes : "
-	},
-	"display_copy_episode": {
-		"message": "Show icon to copy in clipboard episodes title as '%Show% SXXEYY' :  "
-	},
-	"display_mean_note": {
-		"message": "Show the average rating of episodes : "
-	},
-	"dl_srt_language": {
-		"message": "Language of the episode subtitles : "
-	},
-	"do_not_rate": {
-		"message": "Don't rate"
-	},
-	"email": {
-		"message": "Email :"
-	},
-	"episodes_not_dl": {
-		"message": "Episodes to recover"
-	},
-	"episodes_not_seen": {
-		"message": "Episodes to see"
-	},
-	"err3001": {
-		"message": "A variable is missing"
-	},
-	"err3005": {
-		"message": "Character not authorized"
-	},
-	"err3006": {
-		"message": "Invalid Email"
-	},
-	"err4004": {
-		"message": "User already exist"
-	},
-	"extDesc": {
-		"message": "BetaSeries Extension for Google Chrome (www.betaseries.com)"
-	},
-	"extName": {
-		"message": "BetaSeries for Chrome"
-	},
-	"extension_page": {
-		"message": "Chrome Web Store"
-	},
-	"facebook": {
-		"message": "facebook"
-	},
-	"february": {
-		"message": "Feb"
-	},
-	"fri": {
-		"message": "Fri"
-	},
-	"general": {
-		"message": "general"
-	},
-	"january": {
-		"message": "Jan"
-	},
-	"july": {
-		"message": "July"
-	},
-	"june": {
-		"message": "June"
-	},
-	"github_page": {
-		"message": "Github page"
-	},
-	"last_week": {
-		"message": "Last week"
-	},
-	"login": {
-		"message": "Login"
-	},
-	"logo": {
-		"message": "Go to BetaSeries.com"
-	},
-	"long_login": {
-		"message": "Login too long (<24 caracters)"
-	},
-	"march": {
-		"message": "March"
-	},
-	"mark_as_dl": {
-		"message": "Mark as recover..."
-	},
-	"mark_as_not_dl": {
-		"message": "Mark as not recover..."
-	},
-	"mark_as_seen": {
-		"message": "Mark this episode, and previous, as seen"
-	},
-	"mark_notifs_episode_as_seen": {
-		"message": "Mark notifications of type 'episode' as read"
-	},
-	"max_height": {
-		"message": "Maximum height of the popup : "
-	},
-	"maximise": {
-		"message": "Maximise"
-	},
-	"may": {
-		"message": "May"
-	},
-	"members": {
-		"message": "Members"
-	},
-	"menu": {
-		"message": "Go to menu"
-	},
-	"menu_Logout": {
-		"message": "Logout"
-	},
-	"menu_Member": {
-		"message": "My account"
-	},
-	"menu_MemberNotifications": {
-		"message": "My notifications"
-	},
-	"menu_MemberPlanning": {
-		"message": "Mon planning"
-	},
-	"menu_MemberTimeline": {
-		"message": "My friends"
-	},
-	"menu_MemberShows": {
-		"message": "My tvshows"
-	},
-	"menu_MyEpisodes": {
-		"message": "My episodes"
-	},
-	"menu_Options": {
-		"message": "My options"
-	},
-	"menu_Search": {
-		"message": "Search"
-	},
-	"minimise": {
-		"message": "Minimise"
-	},
-	"mon": {
-		"message": "Mon"
-	},
-	"nbr_badges": {
-		"message": "$nbr$ badges", 
-		"placeholders":{
-			"nbr":{
-				"content":"$1"
-			}
-		}
-	},
-	"nbr_comments": {
-		"message": "$nbr$ comments", 
-		"placeholders":{
-			"nbr":{
-				"content":"$1"
-			}
-		}
-	},
-	"nbr_episodes": {
-		"message": "$nbr$ episodes", 
-		"placeholders":{
-			"nbr":{
-				"content":"$1"
-			}
-		}
-	},
-	"nbr_episodes_per_serie": {
-		"message": "Maximum number of episodes for a tvshow : "
-	},
-	"nbr_friends": {
-		"message": "$nbr$ friends", 
-		"placeholders":{
-			"nbr":{
-				"content":"$1"
-			}
-		}
-	},
-	"nbr_seasons": {
-		"message": "$nbr$ seasons", 
-		"placeholders":{
-			"nbr":{
-				"content":"$1"
-			}
-		}
-	},
-	"nbr_shows": {
-		"message": "$nbr$ tvshows", 
-		"placeholders":{
-			"nbr":{
-				"content":"$1"
-			}
-		}
-	},
-	"next_week": {
-		"message": "Next week"
-	},
-	"next_weeks": {
-		"message": "In $nbr$ weeks", 
-		"placeholders":{
-			"nbr":{
-				"content":"$1"
-			}
-		}
-	},
-	"new": {
-		"message": "NEW!"
-	},
-	"new_version": {
-		"message": "ChromeSeries has been updated"
-	},
-	"no": {
-		"message": "No"
-	},
-	"no_comments": {
-		"message": "No comment for this episode"
-	},
-	"no_data_found": {
-		"message": "Loading..."
-	},
-	"no_episodes_to_see": {
-		"message": "No more episodes"
-	},
-	"no_members_found": {
-		"message": "No matching member"
-	},
-	"no_notifications": {
-		"message": "No notification"
-	},
-	"no_shows_found": {
-		"message": "No matching tvshows"
-	},
-	"notifs": {
-		"message": "See notifications"
-	},
-	"november": {
-		"message": "Nov"
-	},
-	"october": {
-		"message": "Oct"
-	},
-	"password": {
-		"message": "Password"
-	},
-	"password_not_matching": {
-		"message": "Invalid password"
-	},
-	"period_search_notifications": {
-		"message": "Search for new notifications : "
-	},
-	"progress": {
-		"message": "progress"
-	},
-	"psn0": {
-		"message": "Never"
-	},
-	"psn30": {
-		"message": "Every 30min"
-	},
-	"psn60": {
-		"message": "Every 1h"
-	},
-	"psn120": {
-		"message": "Every 2h"
-	},
-	"psn240": {
-		"message": "Every 4h"
-	},
-	"read_article": {
-		"message": "Read article"
-	},
-	"remove_to_friends": {
-		"message": "Remove $user$ to my friends", 
-		"placeholders":{
-			"user":{
-				"content":"$1"
-			}
-		}
-	},
-	"repassword": {
-		"message": "Repeat password"
-	},
-	"sat": {
-		"message": "Sat"
-	},
-	"save": {
-		"message": "Save"
-	},
-	"saved": {
-		"message": "Saved"
-	},
-	"seasons": {
-		"message": "Seasons"
-	},
-	"season": {
-		"message": "Season"
-	},
-	"see_comments": {
-		"message": "Show comments ($nbr$)", 
-		"placeholders":{
-			"nbr":{
-				"content":"$1"
-			}
-		}
-	},
-	"september": {
-		"message": "Sept"
-	},
-	"sign_in": {
-		"message": "Sign in"
-	},
-	"sign_up": {
-		"message": "Registration"
-	},
-	"show_add": {
-		"message": "Add to my tvshows..."
-	},
-	"show_archive": {
-		"message": "Archive this tvshow..."
-	},
-	"show_remove": {
-		"message": "Remove of my tvshows..."
-	},
-	"show_unarchive": {
-		"message": "Unarchive this tvshow..."
-	},
-	"shows": {
-		"message": "TV Shows"
-	},
-	"srt_quality": {
-		"message": "$lang$ subtitle ($quality$/5 quality)", 
-		"placeholders":{
-			"lang":{
-				"content":"$1"
-			},
-			"quality":{
-				"content":"$2"
-			}
-		}
-	},
-	"subtitles": {
-		"message": "Subtitles"
-	},
-	"suggestions_or_bugs": {
-		"message": "Suggestions or bugs"
-	},
-	"sun": {
-		"message": "Dim"
-	},
-	"sync": {
-		"message": "Refresh this view"
-	},
-	"synopsis": {
-		"message": "Synopsis"
-	},
-	"title_EpisodeComments": {
-		"message": "Episode's comments"
-	},
-	"title_Connection": {
-		"message": "Connection"
-	},
-	"title_MyEpisodes": {
-		"message": "My episodes"
-	},
-	"title_Member": {
-		"message": "My account"
-	},
-	"title_MemberNotifications": {
-		"message": "My notifications"
-	},
-	"title_MemberShows": {
-		"message": "My tvshows"
-	},
-	"title_Menu": {
-		"message": "Menu"
-	},
-	"title_noConnection": {
-		"message": "No connection"
-	},
-	"title_MemberPlanning": {
-		"message": "My planning"
-	},
-	"title_Registration": {
-		"message": "Registration"
-	},
-	"title_Search": {
-		"message": "Search"
-	},
-	"title_Show": {
-		"message": "Tvshow's view"
-	},
-	"title_Episode": {
-		"message": "Episode's view"
-	},
-	"title_ShowEpisodes": {
-		"message": "All episodes's view"
-	},
-	"title_MemberTimeline": {
-		"message": "My friends"
-	},
-	"title_view_menu": {
-		"message": "'menu' view"
-	},
-	"this_week": {
-		"message": "This week"
-	},
-	"thu": {
-		"message": "Thu"
-	},
-	"trash": {
-		"message": "Remove cache ($size$)", 
-		"placeholders":{
-			"size":{
-				"content":"$1"
-			}
-		}
-	},
-	"tue": {
-		"message": "Tue"
-	},
-	"version": {
-		"message": "Go to extension's webpage"
-	},
-	"vf": {
-		"message": "VF"
-	},
-	"vo": {
-		"message": "VO"
-	},
-	"view_episodes_not_seen": {
-		"message": "View 'episodes not seen'"
-	},
-	"wed": {
-		"message": "Mer"
-	},
-	"weeks_ago": {
-		"message": "$nbr$ weeks ago", 
-		"placeholders":{
-			"nbr":{
-				"content":"$1"
-			}
-		}
-	},
-	"wrong_login_or_password": {
-		"message": "Wrong login and/or password"
-	},
-	"yes": {
-		"message": "Yes"
-	}
+   "about": {
+      "message": "about"
+   },
+   "actions": {
+      "message": "Actions"
+   },
+   "add_a_show": {
+      "message": "Add a TV show"
+   },
+   "add_favorite": {
+      "message": "Add to favorites"
+   },
+   "add_to_friends": {
+      "message": "Add $user$ to my friends",
+      "placeholders": {
+         "user": {
+            "content": "$1"
+         }
+      }
+   },
+   "all": {
+      "message": "ALL"
+   },
+   "april": {
+      "message": "Apr"
+   },
+   "august": {
+      "message": "Aug"
+   },
+   "author": {
+      "message": "Author"
+   },
+   "back": {
+      "message": "Back to previous view"
+   },
+   "badge": {
+      "message": "Badge"
+   },
+   "badge_notification_type": {
+      "message": "Notification type : "
+   },
+   "canceled": {
+      "message": "Canceled"
+   },
+   "close": {
+      "message": "Close this pop-up"
+   },
+   "continuing": {
+      "message": "Continuing"
+   },
+   "contributors": {
+      "message": "Contributors"
+   },
+   "copied_to_clipboard": {
+      "message": "Copied to the clipboard !"
+   },
+   "december": {
+      "message": "Dec"
+   },
+   "display_copy_episode": {
+      "message": "Show icon to copy in clipboard episodes title as '%Show% SXXEYY' :  "
+   },
+   "display_global": {
+      "message": "Show the global number of episodes : "
+   },
+   "display_mean_note": {
+      "message": "Show the average rating of episodes : "
+   },
+   "dl_srt_language": {
+      "message": "Language of the episode subtitles : "
+   },
+   "do_not_rate": {
+      "message": "Don't rate"
+   },
+   "ended": {
+      "message": "Ended"
+   },
+   "email": {
+      "message": "Email :"
+   },
+   "enable_ratings": {
+      "message": "Enable episodes' ratings : "
+   },
+   "episodes_not_dl": {
+      "message": "Episodes to recover"
+   },
+   "episodes_not_seen": {
+      "message": "Episodes to see"
+   },
+   "err3001": {
+      "message": "A variable is missing"
+   },
+   "err3005": {
+      "message": "Character not authorized"
+   },
+   "err3006": {
+      "message": "Invalid Email"
+   },
+   "err4004": {
+      "message": "User already exist"
+   },
+   "extDesc": {
+      "message": "BetaSeries Extension for Google Chrome (www.betaseries.com)"
+   },
+   "extName": {
+      "message": "BetaSeries for Chrome"
+   },
+   "extension_page": {
+      "message": "Chrome Web Store"
+   },
+   "facebook": {
+      "message": "facebook"
+   },
+   "february": {
+      "message": "Feb"
+   },
+   "fri": {
+      "message": "Fri"
+   },
+   "general": {
+      "message": "general"
+   },
+   "github_page": {
+      "message": "Github page"
+   },
+   "january": {
+      "message": "Jan"
+   },
+   "july": {
+      "message": "July"
+   },
+   "june": {
+      "message": "June"
+   },
+   "last_week": {
+      "message": "Last week"
+   },
+   "login": {
+      "message": "Login"
+   },
+   "logo": {
+      "message": "Go to BetaSeries.com"
+   },
+   "long_login": {
+      "message": "Login too long (\u003C24 caracters)"
+   },
+   "march": {
+      "message": "March"
+   },
+   "mark_as_dl": {
+      "message": "Mark as recover..."
+   },
+   "mark_as_not_dl": {
+      "message": "Mark as not recover..."
+   },
+   "mark_as_seen": {
+      "message": "Mark this episode, and previous, as seen"
+   },
+   "mark_notifs_episode_as_seen": {
+      "message": "Mark notifications of type 'episode' as read"
+   },
+   "max_height": {
+      "message": "Maximum height of the popup (500) : "
+   },
+   "maximise": {
+      "message": "Maximise"
+   },
+   "may": {
+      "message": "May"
+   },
+   "members": {
+      "message": "Members"
+   },
+   "menu": {
+      "message": "Go to menu"
+   },
+   "menu_Logout": {
+      "message": "Logout"
+   },
+   "menu_Member": {
+      "message": "My account"
+   },
+   "menu_MemberNotifications": {
+      "message": "My notifications"
+   },
+   "menu_MemberPlanning": {
+      "message": "Mon planning"
+   },
+   "menu_MemberShows": {
+      "message": "My tvshows"
+   },
+   "menu_MemberTimeline": {
+      "message": "My friends"
+   },
+   "menu_MyEpisodes": {
+      "message": "My episodes"
+   },
+   "menu_Options": {
+      "message": "My options"
+   },
+   "menu_Search": {
+      "message": "Search"
+   },
+   "minimise": {
+      "message": "Minimise"
+   },
+   "mon": {
+      "message": "Mon"
+   },
+   "nbr_badges": {
+      "message": "$nbr$ badges",
+      "placeholders": {
+         "nbr": {
+            "content": "$1"
+         }
+      }
+   },
+   "nbr_comments": {
+      "message": "$nbr$ comments",
+      "placeholders": {
+         "nbr": {
+            "content": "$1"
+         }
+      }
+   },
+   "nbr_episodes": {
+      "message": "$nbr$ episodes",
+      "placeholders": {
+         "nbr": {
+            "content": "$1"
+         }
+      }
+   },
+   "nbr_episodes_per_serie": {
+      "message": "Maximum number of episodes for a tvshow : "
+   },
+   "nbr_friends": {
+      "message": "$nbr$ friends",
+      "placeholders": {
+         "nbr": {
+            "content": "$1"
+         }
+      }
+   },
+   "nbr_seasons": {
+      "message": "$nbr$ seasons",
+      "placeholders": {
+         "nbr": {
+            "content": "$1"
+         }
+      }
+   },
+   "nbr_shows": {
+      "message": "$nbr$ tvshows",
+      "placeholders": {
+         "nbr": {
+            "content": "$1"
+         }
+      }
+   },
+   "new": {
+      "message": "NEW!"
+   },
+   "new_version": {
+      "message": "ChromeSeries has been updated"
+   },
+   "next_week": {
+      "message": "Next week"
+   },
+   "next_weeks": {
+      "message": "In $nbr$ weeks",
+      "placeholders": {
+         "nbr": {
+            "content": "$1"
+         }
+      }
+   },
+   "no": {
+      "message": "No"
+   },
+   "no_comments": {
+      "message": "No comment for this episode"
+   },
+   "no_data_found": {
+      "message": "Loading..."
+   },
+   "no_episodes_to_see": {
+      "message": "No more episodes"
+   },
+   "no_members_found": {
+      "message": "No matching member"
+   },
+   "no_notifications": {
+      "message": "No notification"
+   },
+   "no_shows_found": {
+      "message": "No matching tvshows"
+   },
+   "notifs": {
+      "message": "See notifications"
+   },
+   "november": {
+      "message": "Nov"
+   },
+   "october": {
+      "message": "Oct"
+   },
+   "password": {
+      "message": "Password"
+   },
+   "password_not_matching": {
+      "message": "Invalid password"
+   },
+   "period_search_notifications": {
+      "message": "Search for new notifications : "
+   },
+   "progress": {
+      "message": "progress"
+   },
+   "psn0": {
+      "message": "Never"
+   },
+   "psn120": {
+      "message": "Every 2h"
+   },
+   "psn240": {
+      "message": "Every 4h"
+   },
+   "psn30": {
+      "message": "Every 30min"
+   },
+   "psn60": {
+      "message": "Every 1h"
+   },
+   "read_article": {
+      "message": "Read article"
+   },
+   "remove_favorite": {
+      "message": "Remove from favorites"
+   },
+   "remove_to_friends": {
+      "message": "Remove $user$ to my friends",
+      "placeholders": {
+         "user": {
+            "content": "$1"
+         }
+      }
+   },
+   "repassword": {
+      "message": "Repeat password"
+   },
+   "sat": {
+      "message": "Sat"
+   },
+   "save": {
+      "message": "Save"
+   },
+   "saved": {
+      "message": "Saved"
+   },
+   "season": {
+      "message": "Season"
+   },
+   "seasons": {
+      "message": "Seasons"
+   },
+   "see_comments": {
+      "message": "Show comments ($nbr$)",
+      "placeholders": {
+         "nbr": {
+            "content": "$1"
+         }
+      }
+   },
+   "september": {
+      "message": "Sept"
+   },
+   "show_add": {
+      "message": "Add to my tvshows..."
+   },
+   "show_archive": {
+      "message": "Archive this tvshow..."
+   },
+   "show_remove": {
+      "message": "Remove of my tvshows..."
+   },
+   "show_unarchive": {
+      "message": "Unarchive this tvshow..."
+   },
+   "show_view": {
+      "message": "View on betaseries.com..."
+   },
+   "shows": {
+      "message": "TV Shows"
+   },
+   "sign_in": {
+      "message": "Sign in"
+   },
+   "sign_up": {
+      "message": "Registration"
+   },
+   "srt_quality": {
+      "message": "$lang$ subtitle ($quality$/5 quality)",
+      "placeholders": {
+         "lang": {
+            "content": "$1"
+         },
+         "quality": {
+            "content": "$2"
+         }
+      }
+   },
+   "subtitles": {
+      "message": "Subtitles"
+   },
+   "suggestions_or_bugs": {
+      "message": "Suggestions or bugs"
+   },
+   "sun": {
+      "message": "Dim"
+   },
+   "sync": {
+      "message": "Refresh this view"
+   },
+   "synopsis": {
+      "message": "Synopsis"
+   },
+   "this_week": {
+      "message": "This week"
+   },
+   "thu": {
+      "message": "Thu"
+   },
+   "title_Connection": {
+      "message": "Connection"
+   },
+   "title_Episode": {
+      "message": "Episode's view"
+   },
+   "title_EpisodeComments": {
+      "message": "Episode's comments"
+   },
+   "title_Member": {
+      "message": "My account"
+   },
+   "title_MemberNotifications": {
+      "message": "My notifications"
+   },
+   "title_MemberPlanning": {
+      "message": "My planning"
+   },
+   "title_MemberShows": {
+      "message": "My tvshows"
+   },
+   "title_MemberTimeline": {
+      "message": "My friends"
+   },
+   "title_Menu": {
+      "message": "Menu"
+   },
+   "title_MyEpisodes": {
+      "message": "My episodes"
+   },
+   "title_Registration": {
+      "message": "Registration"
+   },
+   "title_Search": {
+      "message": "Search"
+   },
+   "title_Show": {
+      "message": "Tvshow's view"
+   },
+   "title_ShowEpisodes": {
+      "message": "All episodes's view"
+   },
+   "title_noConnection": {
+      "message": "No connection"
+   },
+   "title_view_menu": {
+      "message": "'menu' view"
+   },
+   "trash": {
+      "message": "Remove cache ($size$)",
+      "placeholders": {
+         "size": {
+            "content": "$1"
+         }
+      }
+   },
+   "tue": {
+      "message": "Tue"
+   },
+   "version": {
+      "message": "Go to extension's webpage"
+   },
+   "vf": {
+      "message": "VF"
+   },
+   "view_episodes_not_seen": {
+      "message": "View 'episodes not seen'"
+   },
+   "vo": {
+      "message": "VO"
+   },
+   "wed": {
+      "message": "Mer"
+   },
+   "weeks_ago": {
+      "message": "$nbr$ weeks ago",
+      "placeholders": {
+         "nbr": {
+            "content": "$1"
+         }
+      }
+   },
+   "wrong_login_or_password": {
+      "message": "Wrong login and/or password"
+   },
+   "yes": {
+      "message": "Yes"
+   }
 }

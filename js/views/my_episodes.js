@@ -47,6 +47,8 @@ View_MyEpisodes.prototype.update = function(data) {
 			};
 		}
 		showEpisodes = DB.get('show.' + e.url + '.episodes', {});
+		// FIXME
+		e.global = parseInt((e.season-1) * 100, 10) + parseInt(e.episode, 10);
 		showEpisodes[e.global] = {
 			comments: e.comments,
 			date: e.date,
@@ -88,7 +90,7 @@ View_MyEpisodes.prototype.update = function(data) {
  * @return {string} HTML content ot this view
  */
 View_MyEpisodes.prototype.content = function() {
-	var data, e, global, i, j, nbr_episodes_per_serie, output, s, showEpisodes, shows, today;
+	var data, e, favs, global, i, j, k, keys, nbr_episodes_per_serie, others, output, s, showEpisodes, shows, today;
 
 	data = DB.get('member.' + this.login + '.episodes', null);
 	if (!data) {
@@ -100,8 +102,21 @@ View_MyEpisodes.prototype.content = function() {
 	}
 	Badge.set('new_episodes', 0);
 	DB.set('new_episodes_checked', date('Y.m.d'));
-	output = '<div id="shows">';
+	favs = [];
+	others = [];
 	for (i in data) {
+		if (shows[i] && shows[i].favorite) {
+			favs.push(i);
+		} else {
+			others.push(i);
+		}
+	}
+	favs = Fx.sortShowKeys(favs, shows);
+	others = Fx.sortShowKeys(others, shows);
+	keys = favs.concat(others);
+	output = '<div id="shows">';
+	for (k = 0; k < keys.length; k++) {
+		i = keys[k];
 		j = data[i];
 		s = shows[i];
 		output += '<div id="' + i + '" class="show">';
@@ -198,7 +213,7 @@ View_MyEpisodes.prototype.listen = function() {
 				Badge.set('total_episodes', total_episodes - nbr);
 			}
 		}, function() {
-			registerAction("/members/watched/" + show, params);
+			Fx.registerAction("/members/watched/" + show, params);
 		});
 	});
 
@@ -264,7 +279,7 @@ View_MyEpisodes.prototype.listen = function() {
 		ajax.post("/members/note/" + show, params, function() {
 			Cache.force('MemberTimeline');
 		}, function() {
-			registerAction("/members/watched/" + show, params);
+			Fx.registerAction("/members/watched/" + show, params);
 		});
 	});
 
@@ -308,14 +323,14 @@ View_MyEpisodes.prototype.listen = function() {
 				Badge.set('downloaded_episodes', downloaded_episodes);
 			}
 		}, function() {
-			registerAction("/members/downloaded/" + show, params);
+			Fx.registerAction("/members/downloaded/" + show, params);
 		});
 	});
 
-	$('.MyEpisodes').on('click', '.copy_episode', function() {
+	$('.MyEpisodes').on('click', '.copy_episode', function(e) {
 		var sanbox;
 
-		event.preventDefault();
+		e.preventDefault();
 		sanbox = $(this).find('textarea');
 		sanbox.show();
 		sanbox.select();
@@ -325,18 +340,18 @@ View_MyEpisodes.prototype.listen = function() {
 		$(this).focus();
 	});
 
-	$('.MyEpisodes').on('click', '.display_show', function() {
+	$('.MyEpisodes').on('click', '.display_show', function(e) {
 		var url;
 
-		event.preventDefault();
+		e.preventDefault();
 		url = $(this).attr('url');
 		app.view.load('Show', url);
 	});
 
-	$('.MyEpisodes').on('click', '.display_episode', function() {
+	$('.MyEpisodes').on('click', '.display_episode', function(e) {
 		var episode, global, season, url;
 
-		event.preventDefault();
+		e.preventDefault();
 		url = $(this).attr('url');
 		season = $(this).attr('season');
 		episode = $(this).attr('episode');
@@ -344,23 +359,45 @@ View_MyEpisodes.prototype.listen = function() {
 		app.view.load('Episode', url, season, episode, global);
 	});
 
-	$('.MyEpisodes').on('click', '.display_episodes', function() {
-		var url;
+	$('.MyEpisodes').on('click', '.display_episodes', function(e) {
+		// Marqueur visuel de série (rotation de couleur, sans navigation) :
+		// un clic long / drag ne doit pas changer la couleur.
+		if (e.detail === 0) {
+			e.preventDefault();
+			return;
+		}
 
-		event.preventDefault();
-		url = $(this).attr('url');
-		app.view.load('ShowEpisodes', url);
+		e.preventDefault();
+		var url = $(this).attr('url');
+		var nextColor = Fx.nextShowMarker(url);
+		$(this)
+			.removeClass('marker-red marker-green marker-blue')
+			.addClass('marker-' + nextColor);
 	});
 
-	$('.MyEpisodes').on('click', '.display_comments', function() {
+	$('.MyEpisodes').on('click', '.display_comments', function(e) {
 		var episode, global, season, url;
 
-		event.preventDefault();
+		e.preventDefault();
 		url = $(this).attr('url');
 		season = $(this).attr('season');
 		episode = $(this).attr('episode');
 		global = $(this).attr('global');
 		app.view.load('EpisodeComments', url, season, episode, global);
+	});
+
+	$('.MyEpisodes').on('click', '.toggleFav', function() {
+		var fav, login, showName, shows;
+
+		showName = $(this).closest('.show').attr('id');
+		login = DB.get('session').login;
+		shows = DB.get('member.' + login + '.shows');
+		fav = !shows[showName].favorite;
+		shows[showName].favorite = fav;
+		DB.set('member.' + login + '.shows', shows);
+		$(this).attr('src', fav ? '../img/star.gif' : '../img/star_off.gif');
+		$(this).attr('title', fav ? __('remove_favorite') : __('add_favorite'));
+		app.view.display();
 	});
 
 	$('.MyEpisodes').on('click', '.toggleShow', function() {
@@ -373,10 +410,12 @@ View_MyEpisodes.prototype.listen = function() {
 		hidden = shows[showName].hidden;
 		shows[showName].hidden = !hidden;
 		DB.set('member.' + login + '.shows', shows);
-		$(show).find('.episode').slideToggle();
+		$(show).find('.episode').stop(true, true);
 		if (shows[showName].hidden) {
+			$(show).find('.episode').slideUp();
 			$(this).attr('src', '../img/arrow_right.gif');
 		} else {
+			$(show).find('.episode').slideDown();
 			$(this).attr('src', '../img/arrow_down.gif');
 		}
 		Fx.updateHeight();

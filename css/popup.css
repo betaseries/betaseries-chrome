@@ -22,6 +22,16 @@ a.invisible:hover {text-decoration: none;}
 .remain:after {content: ''; position: absolute; width: 0; height: 0; border: 4px solid;}
 .remain-right:after {border-right-color: #444; top: 50%; right: 100%; margin-top: -4px;}
 
+/* Marqueurs de série : le clic sur .display_episodes (badge des séries) fait
+   tourner '' -> rouge -> vert -> bleu -> '' (voir Fx.nextShowMarker) */
+.display_episodes {cursor: pointer;}
+.marker-red .remain {background-color: #d9534f;}
+.marker-red .remain:after {border-right-color: #d9534f;}
+.marker-green .remain {background-color: #5cb85c;}
+.marker-green .remain:after {border-right-color: #5cb85c;}
+.marker-blue .remain {background-color: #337ab7;}
+.marker-blue .remain:after {border-right-color: #337ab7;}
+
 .nano .content      { padding: 0px; }
 .nano .content:focus { outline: 0; }
 .nano .pane         { background: #fff; }
@@ -96,6 +106,7 @@ a.invisible:hover {text-decoration: none;}
 .show {margin-top: 10px;}
 .showtitle {border-bottom: 1px solid #dcdcdc; text-transform: uppercase;}
 .toggleShow {padding: 0 2px 0 2px;}
+.toggleFav {margin-left: 4px; margin-bottom: -1px; cursor: pointer; width: 12px;}
 .title:first-child {margin-top: 0;}
 .title {margin-top: 10px; border-bottom: 1px solid #dcdcdc; text-transform: uppercase; font-weight: bold;}
 .title2 {margin-top: 10px; border-bottom: 1px solid #dcdcdc; text-transform: uppercase;}
@@ -115,12 +126,54 @@ img.action:hover {opacity: 1.0;}
 #title {
 	background: #EBF3F9;
 	margin: 0;
-	padding: 4px 8px 3px;
+	padding: 4px 26px 3px 8px;
 	font-family: Helvetica, Arial, sans-serif;
 	text-shadow: 1px 1px white;
 	font-size: 12px;
 	text-transform: uppercase;
 	font-weight: bold;
+}
+#title-line {position: relative;}
+#local-search-toggle {
+	position: absolute;
+	top: 5px;
+	right: 8px;
+	width: 13px;
+	opacity: 0.5;
+	cursor: pointer;
+}
+#local-search-toggle:hover {opacity: 1;}
+#local-search-bar {
+	position: relative;
+	background: #EBF3F9;
+	padding: 0 8px 5px;
+	border-top: 1px solid #dce7f1;
+}
+#local-search-bar input {
+	width: 100%;
+	box-sizing: border-box;
+	border: 1px solid #b8cde0;
+	background: #fff;
+	padding: 3px 20px 3px 4px;
+	font-family: Helvetica, Arial, sans-serif;
+	font-size: 12px;
+	outline: none;
+}
+#local-search-bar input:focus {border-color: #3b8dd0;}
+#local-search-clear {
+	position: absolute;
+	top: 4px;
+	right: 12px;
+	width: 10px;
+	opacity: 0.5;
+	cursor: pointer;
+}
+#local-search-clear:hover {opacity: 1;}
+#page .filter-empty {
+	padding: 8px;
+	text-align: center;
+	color: #999;
+	border-bottom: 1px solid #dcdcdc;
 }
 #menu-wrapper {text-align:right; margin-right: 3px;}
 #trash-wrapper {text-align:right; margin-right: 3px;}
@@ -193,6 +246,7 @@ div#message img.close:hover {cursor: pointer; opacity: 1.0;}
 .imgSyncNo {width: 19px; height: 16px; display: block; float: left;}
 .imgSyncOff {background: url(../img/sync.png) no-repeat; width: 19px; height: 16px; display: block; float: left;}
 .imgSyncOn {background: url(../img/sync.gif) no-repeat; width: 19px; height: 16px; display: block; float: left;}
+.imgExternal {background: url(../img/link.png) no-repeat; width: 19px; height: 16px; display: block; float: left;}
 
 /*section menu*/
 .Menu a, .menu a:visited {display: block; text-decoration: none; color: #333; text-transform: uppercase;}

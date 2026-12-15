@@ -56,7 +56,7 @@ View_Member.prototype.content = function() {
 	}
 
 	var output = '';
-	output += '<div class="title">' + data.login + '</div>';
+	output += '<div class="title">' + Fx.escapeHtml(data.login) + '</div>';
 	output += '<img src="../img/avatar.png" width="50" id="avatar" style="position:absolute; right:0;" />';
 	output += '<div class="episode lun"><img src="../img/infos.png" class="icon"> ' + __('nbr_friends', [data.stats.friends]) + ' </div>';
 	output += '<div class="episode lun"><img src="../img/medal.png" class="icon"> ' + __('nbr_badges', [data.stats.badges]) + ' </div>';
@@ -95,7 +95,7 @@ View_Member.prototype.listen = function() {
 			$(_this).html('<span class="imgSyncOff"></span>' + __('remove_to_friends', [login]));
 			$(_this).attr('id', 'friendsRemove');
 		}, function() {
-			registerAction("/members/add/" + login, '');
+			Fx.registerAction("/members/add/" + login, '');
 		});
 
 		return false;
