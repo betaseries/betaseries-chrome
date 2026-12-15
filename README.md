@@ -1,46 +1,27 @@
-# BetaSeries pour Chrome (ChromeSeries) - Updated
+# BetaSeries pour Chrome
 
-> Extension BetaSeries pour Google Chrome.
+Extension Chrome (Manifest V3) : vos épisodes à voir, votre planning, vos séries et l'activité de vos amis BetaSeries, depuis la barre d'outils.
 
 ## Fonctionnalités
 
-* Langages : français, anglais
-* Connexion, inscription, déconnexion à un compte BetaSeries
-* Vues : 
-	* Mes amis : événements des amis, 
-	* Mon planning, 
-	* Mes épisodes (non-vus), 
-	* Mes notifications, 
-	* Mon compte, 
-	* Rechercher une série ou un membre,
-	* Fiche d'un épisode, 
-	* Fiche d'une série, 
-	* Commentaires d'un épisode, 
-	* Liste des épisodes d'une série,
-	* Mes options
-* Marquer comme vu un ou plusieurs épisodes
-* Marquer comme vu un ancien épisode
-* Marquer comme récupéré ou pas un épisode
-* Télécharger les sous-titres d'un épisode
-* Noter un épisode (après l'avoir marqué comme vu)
-* Ajouter/retirer un ami
-* Mode déconnecté (consultation uniquement)
+- Mes épisodes : épisodes à voir par série, marquer comme vu (avec les précédents), noter, récupéré, copier « Série S01E01 »
+- Favoris (en tête de liste), repère de couleur par série (rouge → vert → bleu), séries repliables, filtre instantané
+- Planning, Mes séries (grille d'affiches), Activité des amis, Notifications
+- Fiches série, saison, épisode, commentaires (lecture et écriture), profils membres, ajout d'amis
+- Recherche de séries et de membres
+- Compteur sur l'icône (épisodes à voir ou non récupérés), thème clair / sombre
 
-## Dernière version
+## Technique
 
-### Version 1.2.5
+- API BetaSeries v3 (`js/api.js`), clé dans les en-têtes, jeton membre via `members/auth`
+- Pas de build ni de dépendance : HTML, CSS et JS natifs
+- `js/background.js` : service worker, rafraîchit le compteur via `chrome.alarms`
+- Données dans `chrome.storage.local` ; les favoris, repères et la session des versions 1.x (ChromeSeries) sont repris au premier lancement
 
-* Migration de l'extension à Manifest V3
-* Favoris : mettre en favori / retirer des favoris depuis la vue Mes épisodes
-* Recherche locale (filtre instantané) dans les vues Mes épisodes et Mes séries
-* Tri alphabétique des séries dans la vue Mes séries
-* Marqueur coloré sur les titres de séries (cycle rouge → vert → bleu)
-* Correction : « Mes séries » indiquées à tort comme déjà vues
-* Correction du bouton d'affichage des épisodes (toggle)
+Pour tester : `chrome://extensions` → mode développeur → « Charger l'extension non empaquetée » → ce dossier.
 
-## Liens
+## Historique
 
-* [Télécharger l'extension ChromeSeries](https://chrome.google.com/webstore/detail/dadaekemlgdonlfgmfmjnpbgdplffpda)
-* [Bugs ou suggestions](https://www.betaseries.com/bugs/chromeseries)
-* [Page Facebook](http://www.facebook.com/pages/ChromeSeries/199020100116357)
-* [Site Web de l'auteur](http://www.menencia.com)
+- 2.0.0 : réécriture complète sur l'API v3 et nouveau design
+- 1.2.5 : migration Manifest V3, favoris, repères de couleur, filtre, tri (contribution de Kaspou)
+- 1.2.4 et avant : ChromeSeries, par Menencia

@@ -1,33 +1,28 @@
 {
-   "manifest_version": 3,
-   "name": "__MSG_extName__",
-   "description": "__MSG_extDesc__",
-   "version": "1.2.5",
-   "default_locale": "fr",
-   "minimum_chrome_version": "88",
-   "icons": {
-      "128": "img/icon_128.png"
-   },
-   "action": {
-      "default_icon": "img/favicon.png",
-      "default_popup": "html/popup.html",
-      "default_title": "ChromeSeries"
-   },
-   "background": {
-      "service_worker": "js/background.js"
-   },
-   "permissions": [
-      "clipboardWrite",
-      "alarms",
-      "storage"
-   ],
-   "host_permissions": [
-      "https://api.betaseries.com/*"
-   ],
-   "options_page": "html/options.html",
-   "content_security_policy": {
-      "extension_pages": "script-src 'self'; object-src 'self'"
-   },
-   "key": "MIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQDd7QiXH63kWiZ0WdfiE1A2IuNHlLHqB/+eqo8IjRqrnG5LljdovP/P1TDA2Ji1YD5wWxVFdcpUXIAOVRMPDG1mv72nfyBaSmDktoFIkr+JWF0JkQN6NvdVIzGlduS+A2Wuakrv7ykYhVxOdsWIb3b+0xmNPTRzU5Hrvg4A/SJvIQIDAQAB",
-   "update_url": "https://clients2.google.com/service/update2/crx"
+  "manifest_version": 3,
+  "name": "__MSG_extName__",
+  "description": "__MSG_extDesc__",
+  "version": "2.0.0",
+  "default_locale": "fr",
+  "minimum_chrome_version": "102",
+  "icons": {
+    "16": "img/icon_16.png",
+    "32": "img/icon_32.png",
+    "48": "img/icon_48.png",
+    "128": "img/icon_128.png"
+  },
+  "action": {
+    "default_icon": {
+      "16": "img/icon_16.png",
+      "32": "img/icon_32.png"
+    },
+    "default_popup": "popup.html",
+    "default_title": "BetaSeries"
+  },
+  "background": {
+    "service_worker": "js/background.js"
+  },
+  "permissions": ["alarms", "storage", "clipboardWrite"],
+  "host_permissions": ["https://api.betaseries.com/*"],
+  "options_page": "options.html"
 }

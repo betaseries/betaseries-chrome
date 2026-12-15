@@ -1,9 +1,19 @@
-#sections {font-family: Courier; margin-left: 10px;}
-
-#sections span {display:block; margin-bottom: 5px;}
-
-#sections span img {margin-bottom: -3px;}
-
-#sections span img:hover {cursor: move}
-
-#sections span input {margin-right: 6px;}
+:root { --blue: #4e9fe1; --bg: #f5f7fa; --card: #fff; --text: #1c2733; --muted: #6b7785; --line: #e4e9ef; color-scheme: light dark; }
+@media (prefers-color-scheme: dark) { :root { --bg: #12161b; --card: #1b2128; --text: #e6ebf0; --muted: #8b97a5; --line: #2a323b; } }
+body { margin: 0; background: var(--bg); color: var(--text); font: 14px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+main { max-width: 620px; margin: 0 auto; padding: 40px 20px; }
+header { display: flex; align-items: center; gap: 14px; margin-bottom: 28px; }
+.logo { width: 44px; height: 44px; border-radius: 12px; background: var(--blue); display: grid; place-items: center; }
+.logo img { width: 18px; height: 20px; margin-left: 3px; }
+h1 { font-size: 22px; margin: 0; }
+h2 { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 26px 0 8px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; }
+.field { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 13px 16px; border-top: 1px solid var(--line); }
+.field:first-child { border-top: 0; }
+.field.check { justify-content: flex-start; gap: 10px; cursor: pointer; }
+input[type=checkbox] { width: 17px; height: 17px; accent-color: var(--blue); margin: 0; }
+select { height: 32px; padding: 0 8px; border: 1px solid var(--line); border-radius: 8px; background: var(--card); color: var(--text); font: inherit; }
+.footer-line { display: flex; align-items: center; gap: 12px; margin: 10px 2px; }
+.footer-line button { padding: 6px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--card); color: var(--text); font: inherit; cursor: pointer; }
+#status { color: #30a46c; font-weight: 600; }
+.muted { color: var(--muted); }
