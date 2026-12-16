@@ -1,40 +1,27 @@
-# BetaSeries pour Chrome (ChromeSeries)
+# BetaSeries pour Chrome
 
-> Extension BetaSeries pour Google Chrome.
+Extension Chrome (Manifest V3) : vos épisodes à voir, votre planning, vos séries et l'activité de vos amis BetaSeries, depuis la barre d'outils.
 
 ## Fonctionnalités
 
-* Langages : français, anglais
-* Connexion, inscription, déconnexion à un compte BetaSeries
-* Vues : 
-	* Mes amis : événements des amis, 
-	* Mon planning, 
-	* Mes épisodes (non-vus), 
-	* Mes notifications, 
-	* Mon compte, 
-	* Rechercher une série ou un membre,
-	* Fiche d'un épisode, 
-	* Fiche d'une série, 
-	* Commentaires d'un épisode, 
-	* Liste des épisodes d'une série,
-	* Mes options
-* Marquer comme vu un ou plusieurs épisodes
-* Marquer comme vu un ancien épisode
-* Marquer comme récupéré ou pas un épisode
-* Télécharger les sous-titres d'un épisode
-* Noter un épisode (après l'avoir marqué comme vu)
-* Ajouter/retirer un ami
-* Mode déconnecté (consultation uniquement)
+- Mes épisodes : épisodes à voir par série, marquer comme vu (avec les précédents), noter, récupéré, copier « Série S01E01 »
+- Favoris (en tête de liste), repère de couleur par série (rouge → vert → bleu), séries repliables, filtre instantané
+- Planning, Mes séries (grille d'affiches), Activité des amis, Notifications
+- Fiches série, saison, épisode, commentaires (lecture et écriture), profils membres, ajout d'amis
+- Recherche de séries et de membres
+- Compteur sur l'icône (épisodes à voir ou non récupérés), thème clair / sombre
 
-## Dernière version
+## Technique
 
-### Version 1.2.4
+- API BetaSeries v3 (`js/api.js`), clé dans les en-têtes, jeton membre obtenu en OAuth 2 (`js/auth.js` : `chrome.identity.launchWebAuthFlow` sur `/authorize`, puis `oauth/access_token`), sans que l'extension voie le mot de passe
+- Pas de build ni de dépendance : HTML, CSS et JS natifs
+- `js/background.js` : service worker, rafraîchit le compteur via `chrome.alarms`
+- Données dans `chrome.storage.local` ; les favoris, repères et la session des versions 1.x (ChromeSeries) sont repris au premier lancement
 
-* Correction de la vue Planning
+Pour tester : `chrome://extensions` → mode développeur → « Charger l'extension non empaquetée » → ce dossier.
 
-## Liens
+## Historique
 
-* [Télécharger l'extension ChromeSeries](https://chrome.google.com/webstore/detail/dadaekemlgdonlfgmfmjnpbgdplffpda)
-* [Bugs ou suggestions](https://www.betaseries.com/bugs/chromeseries)
-* [Page Facebook](http://www.facebook.com/pages/ChromeSeries/199020100116357)
-* [Site Web de l'auteur](http://www.menencia.com)
+- 2.0.0 : réécriture complète sur l'API v3 et nouveau design
+- 1.2.5 : migration Manifest V3, favoris, repères de couleur, filtre, tri (contribution de Kaspou)
+- 1.2.4 et avant : ChromeSeries, par Menencia

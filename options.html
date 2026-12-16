@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>BetaSeries</title>
+  <link rel="stylesheet" href="css/options.css">
+</head>
+<body>
+  <main>
+    <header>
+      <div class="logo"><img src="img/logo.svg" alt=""></div>
+      <h1>BetaSeries · <span data-i18n="options_title"></span></h1>
+    </header>
+
+    <section>
+      <h2 data-i18n="opt_account"></h2>
+      <div class="card">
+        <div class="field"><span id="account"></span></div>
+      </div>
+    </section>
+
+    <section>
+      <h2 data-i18n="opt_display"></h2>
+      <div class="card">
+        <label class="field"><span data-i18n="opt_badge"></span>
+          <select name="badge">
+            <option value="unseen" data-i18n="opt_badge_unseen"></option>
+            <option value="not_downloaded" data-i18n="opt_badge_not_downloaded"></option>
+            <option value="none" data-i18n="opt_badge_none"></option>
+          </select>
+        </label>
+        <label class="field"><span data-i18n="opt_refresh"></span>
+          <select name="refreshMinutes" data-number></select>
+        </label>
+        <label class="field"><span data-i18n="opt_episodes_per_show"></span>
+          <select name="episodesPerShow" data-number></select>
+        </label>
+        <label class="field check"><input type="checkbox" name="askRating"><span data-i18n="opt_ask_rating"></span></label>
+        <label class="field check"><input type="checkbox" name="showDownloaded"><span data-i18n="opt_show_downloaded"></span></label>
+        <label class="field check"><input type="checkbox" name="showSpecials"><span data-i18n="opt_show_specials"></span></label>
+      </div>
+      <p class="footer-line"><button id="clear-cache" data-i18n="opt_reset_cache"></button> <span id="status"></span></p>
+    </section>
+
+    <section>
+      <h2 data-i18n="opt_about"></h2>
+      <p class="muted"><span data-i18n="opt_about_text"></span> <span id="version"></span></p>
+    </section>
+  </main>
+
+  <script src="js/i18n.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/options.js"></script>
+</body>
+</html>

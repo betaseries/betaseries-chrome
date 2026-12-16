@@ -1,28 +1,28 @@
 {
-	"manifest_version": 2,
-	"name": "__MSG_extName__",
-	"version": "1.2.4",
-	"minimum_chrome_version": "22",
-	"description": "__MSG_extDesc__",
-	"default_locale": "fr",
-	"browser_action": {
-		"default_title": "ChromeSeries",
-		"default_icon": "img/favicon.png",
-		"default_popup": "html/popup.html"
-	},
-	"options_page": "html/options.html",
-	"icons": {
-		"128": "img/icon_128.png"
-	},
-	"background": {
-		"page": "html/background.html",
-		"persistent": false
-	},
-	"permissions": [
-		"https://api.betaseries.com/*",
-		"clipboardWrite",
-		"alarms",
-		"declarativeWebRequest"
-	],
-	"content_security_policy": "script-src 'self' https://ssl.google-analytics.com; object-src 'self'"
+  "manifest_version": 3,
+  "name": "__MSG_extName__",
+  "description": "__MSG_extDesc__",
+  "version": "2.0.0",
+  "default_locale": "fr",
+  "minimum_chrome_version": "102",
+  "icons": {
+    "16": "img/icon_16.png",
+    "32": "img/icon_32.png",
+    "48": "img/icon_48.png",
+    "128": "img/icon_128.png"
+  },
+  "action": {
+    "default_icon": {
+      "16": "img/icon_16.png",
+      "32": "img/icon_32.png"
+    },
+    "default_popup": "popup.html",
+    "default_title": "BetaSeries"
+  },
+  "background": {
+    "service_worker": "js/background.js"
+  },
+  "permissions": ["alarms", "storage", "clipboardWrite", "identity"],
+  "host_permissions": ["https://api.betaseries.com/*"],
+  "options_page": "options.html"
 }
