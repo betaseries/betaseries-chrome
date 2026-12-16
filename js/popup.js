@@ -163,6 +163,17 @@ const App = {
       $('#menu').hidden = !$('#menu').hidden;
     });
     $('#logo').addEventListener('click', () => openTab(SITE_URL));
+    // Connexion menée par le service worker : entrer dès que la session arrive.
+    chrome.storage.onChanged.addListener((changes, area) => {
+      if (area !== 'local' || !changes.session) return;
+      const session = changes.session.newValue;
+      if (session && session.token && !(this.session && this.session.token)) {
+        this.session = session;
+        Api.token = session.token;
+        this.go('episodes', {}, { root: true });
+        this.checkNotifications();
+      }
+    });
     document.addEventListener('click', (e) => {
       if (!e.target.closest('#menu')) $('#menu').hidden = true;
     });
@@ -259,39 +270,35 @@ const VIEWS = {
   login: {
     title: 'sign_in',
     async load(ctx) {
+      const authError = await Store.get('authError');
+      if (authError) Store.remove('authError');
+      const message = ctx.params.message || (authError ? t(`auth_${authError}`) : '');
+
       ctx.render(html`
-        <form class="login" id="login-form">
+        <div class="login">
           <div class="login-logo"><img src="img/logo.svg" alt=""></div>
           <h2>${t('sign_in_title')}</h2>
           <p class="muted">${t('sign_in_sub')}</p>
-          ${ctx.params.message ? html`<p class="alert">${ctx.params.message}</p>` : ''}
-          <p class="alert" id="login-error" hidden></p>
-          <label>${t('login')}<input name="login" autocomplete="username" required autofocus></label>
-          <label>${t('password')}<input name="password" type="password" autocomplete="current-password" required></label>
-          <button class="btn primary" type="submit">${t('sign_in')}</button>
+          ${message ? html`<p class="alert">${message}</p>` : ''}
+          <button class="btn primary" id="login-btn" type="button">${t('sign_in_with')}</button>
+          <p class="muted small">${t('sign_in_help')}</p>
           <p class="login-links">
-            <a href="${SITE_URL}/oubli-mot-de-passe">${t('forgot_password')}</a>
             <span>${t('no_account')} <a href="${SITE_URL}/inscription">${t('create_account')}</a></span>
           </p>
-        </form>`);
+        </div>`);
 
-      $('#login-form').addEventListener('submit', async (e) => {
-        e.preventDefault();
-        const form = e.target;
-        const btn = $('button', form);
+      $('#login-btn').addEventListener('click', async (e) => {
+        const btn = e.currentTarget;
         btn.disabled = true;
-        $('#login-error').hidden = true;
-        try {
-          const data = await Api.post('members/auth', { login: form.login.value.trim(), password: md5(form.password.value) });
-          App.session = { token: data.token, id: data.user.id, login: data.user.login };
-          Api.token = data.token;
-          await Store.set('session', App.session);
-          App.go('episodes', {}, { root: true });
-          App.checkNotifications();
-        } catch (err) {
-          $('#login-error').textContent = err.message === 'network' ? t('network_error') : t('bad_credentials');
-          $('#login-error').hidden = false;
+        btn.textContent = t('signing_in');
+        // Le popup sera sans doute fermé avant la réponse : la suite se joue
+        // dans onSessionChange quand il reste ouvert, ou au prochain affichage.
+        const res = await chrome.runtime.sendMessage({ type: 'login' }).catch(() => ({ ok: false, error: 'failed' }));
+        if (!res.ok && $('#login-btn')) {
           btn.disabled = false;
+          btn.textContent = t('sign_in_with');
+          if (res.error !== 'cancelled') App.go('login', { message: t(`auth_${res.error}`) }, { replace: true });
+          Store.remove('authError');
         }
       });
     },

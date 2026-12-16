@@ -22,7 +22,7 @@
   "background": {
     "service_worker": "js/background.js"
   },
-  "permissions": ["alarms", "storage", "clipboardWrite"],
+  "permissions": ["alarms", "storage", "clipboardWrite", "identity"],
   "host_permissions": ["https://api.betaseries.com/*"],
   "options_page": "options.html"
 }

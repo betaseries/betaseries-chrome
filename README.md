@@ -13,7 +13,7 @@ Extension Chrome (Manifest V3) : vos épisodes à voir, votre planning, vos sér
 
 ## Technique
 
-- API BetaSeries v3 (`js/api.js`), clé dans les en-têtes, jeton membre via `members/auth`
+- API BetaSeries v3 (`js/api.js`), clé dans les en-têtes, jeton membre obtenu en OAuth 2 (`js/auth.js` : `chrome.identity.launchWebAuthFlow` sur `/authorize`, puis `oauth/access_token`), sans que l'extension voie le mot de passe
 - Pas de build ni de dépendance : HTML, CSS et JS natifs
 - `js/background.js` : service worker, rafraîchit le compteur via `chrome.alarms`
 - Données dans `chrome.storage.local` ; les favoris, repères et la session des versions 1.x (ChromeSeries) sont repris au premier lancement
