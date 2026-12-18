@@ -17,6 +17,7 @@ const App = {
 
     this.session = await Store.get('session');
     this.options = await Store.options();
+    document.body.classList.toggle('compact', !!this.options.compact);
     this.prefs = await Store.prefs();
     Api.token = this.session && this.session.token;
 
