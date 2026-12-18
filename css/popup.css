@@ -291,3 +291,30 @@ body:not(.logged) .header-actions, body:not(.logged) #tabs { display: none; }
 #toast { position: fixed; left: 50%; bottom: 70px; transform: translate(-50%, 20px); padding: 8px 14px; border-radius: 8px; background: #1c2733; color: #fff; font-size: 12px; font-weight: 600; opacity: 0; pointer-events: none; transition: all .2s; white-space: nowrap; }
 #toast.show { opacity: 1; transform: translate(-50%, 0); }
 #toast.error { background: var(--red); }
+
+/* ---------------------------------------------------------------- compact view */
+/* Une ligne par série et par épisode, cartes collées : environ deux fois plus de séries à l'écran. */
+.compact #content { padding: 8px; }
+.compact .toolbar { margin-bottom: 8px; }
+.compact .shows { gap: 4px; }
+.compact .show-group { box-shadow: none; border-radius: 8px; }
+.compact .show-head { gap: 7px; padding: 2px 2px 2px 6px; }
+.compact .show-head .thumb { width: 16px; height: 24px; border-radius: 3px; }
+.compact .show-info { display: flex; align-items: center; gap: 7px; }
+.compact .show-title { flex: 0 1 auto; font-size: 12.5px; }
+.compact .show-meta { margin-top: 0; flex: none; }
+.compact .mini-progress { display: none; }
+.compact .count { min-width: 18px; height: 15px; padding: 0 5px; line-height: 15px; font-size: 10px; }
+.compact .show-head .icon-btn { width: 22px; height: 22px; }
+.compact .show-head .icon-btn .icon { width: 14px; height: 14px; }
+.compact .list .episode { gap: 7px; padding: 0 2px 0 6px; }
+.compact .check { width: 16px; height: 16px; border-width: 1.5px; }
+.compact .check .icon { width: 10px; height: 10px; }
+.compact .episode-main { flex-direction: row; align-items: baseline; gap: 8px; }
+.compact .episode-main .small { flex: none; margin-left: auto; font-size: 11px; }
+.compact .episode-title { font-size: 12px; }
+.compact .episode-tools .icon-btn { width: 22px; height: 22px; }
+.compact .episode-tools .icon { width: 13px; height: 13px; }
+.compact .icon-btn small { font-size: 8.5px; }
+.compact .rate-line { padding: 3px 8px; }
+.compact .rater .icon { width: 16px; height: 16px; }

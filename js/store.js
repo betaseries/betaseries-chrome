@@ -13,6 +13,7 @@ const DEFAULT_OPTIONS = {
   askRating: true,           // proposer une note après « vu »
   showDownloaded: false,     // bouton « récupéré »
   showSpecials: false,       // épisodes spéciaux (saison 0)
+  compact: false,            // liste « Mes épisodes » resserrée
   refreshMinutes: 30,        // rafraîchissement du badge
 };
 
